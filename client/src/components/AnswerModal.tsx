@@ -9,6 +9,7 @@ import { GameContext } from "../contexts/gameContext";
 import PlayerCard from "./PlayerCard";
 import { socket } from "../utils/utils";
 import { SOCKET_ACTIONS } from "../utils/enums";
+import QuestionMedia from "./QuestionMedia";
 
 const AnswerModal = () => {
   const { isOpen, setIsOpen } = useContext(ModalContext);
@@ -25,7 +26,7 @@ const AnswerModal = () => {
   const isFinalLeopardy =
     gameContext.gameState === GAME_STATE_ACTION_TYPES.FINAL_LEOPARDY;
 
-  const { isDailyDouble } = currentQuestion;
+  const { isDailyDouble, media } = currentQuestion;
 
   useEffect(() => {
     if (isDailyDouble) {
@@ -99,44 +100,58 @@ const AnswerModal = () => {
               </Button>
             </Card>
           ) : (
-            <Flex
+            <Grid
               sx={{
-                justifyContent: "center",
-                alignItems: "center",
-                textAlign: "center",
-                flexDirection: "column",
-                overflow: "hidden", // Prevent overflow
-                maxHeight: "100%", // Constrain height to the parent container
+                gridTemplateColumns: media ? "1fr 1fr" : "1fr",
+                gap: 4,
+                minHeight: 0,
+                maxHeight: "100%",
               }}
             >
-              <Text
-                as="h2"
+              <Flex
                 sx={{
-                  fontSize: "clamp(16px, 5vw, 128px)",
-                  fontFamily: "card",
-                  color: "text",
-                  textShadow: "4px 4px 0 black",
-                  whiteSpace: "pre-wrap",
-                  overflow: "hidden",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  textAlign: "center",
+                  flexDirection: "column",
+                  overflow: "hidden", // Prevent overflow
+                  maxHeight: "100%", // Constrain height to the parent container
                 }}
               >
-                {currentQuestion.answer}
-              </Text>
-              {showQuestion && (
                 <Text
+                  as="h2"
                   sx={{
-                    color: "secondary",
-                    fontSize: "clamp(16px, 4.5vw, 96px)",
-                    fontWeight: "900",
+                    fontSize: media
+                      ? "clamp(16px, 3vw, 80px)"
+                      : "clamp(16px, 5vw, 128px)",
+                    fontFamily: "card",
+                    color: "text",
+                    textShadow: "4px 4px 0 black",
                     whiteSpace: "pre-wrap",
                     overflow: "hidden",
-                    textOverflow: "ellipsis",
                   }}
                 >
-                  {currentQuestion.question}
+                  {currentQuestion.answer}
                 </Text>
-              )}
-            </Flex>
+                {showQuestion && (
+                  <Text
+                    sx={{
+                      color: "secondary",
+                      fontSize: media
+                        ? "clamp(16px, 2.5vw, 64px)"
+                        : "clamp(16px, 4.5vw, 96px)",
+                      fontWeight: "900",
+                      whiteSpace: "pre-wrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {currentQuestion.question}
+                  </Text>
+                )}
+              </Flex>
+              {media && <QuestionMedia key={media.src} media={media} />}
+            </Grid>
           )}
           <Flex sx={{ justifyContent: "space-around" }}>
             {players.map((player, index) => (

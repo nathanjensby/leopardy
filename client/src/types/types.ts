@@ -139,6 +139,13 @@ export type IQuestion = {
   question: string;
   value: number;
   isDailyDouble: boolean;
+  media?: IQuestionMedia;
+};
+
+export type IQuestionMedia = {
+  type: "image" | "video";
+  src: string;
+  alt?: string;
 };
 
 export type GameStateActionTypes =
@@ -184,6 +191,10 @@ export type IToast = {
 
 export type IToastContext = {
   toasts: IToast[];
-  addToast: (message: string, type?: ToastType, duration?: number) => void;
+  addToast: (
+    message: string,
+    type?: ToastType,
+    duration?: number | null
+  ) => void;
   removeToast: (id: number) => void;
 };

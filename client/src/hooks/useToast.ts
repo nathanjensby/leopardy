@@ -7,11 +7,13 @@ export const useToast = () => {
   const addToast = (
     message: string,
     type: ToastType = "info",
-    duration: number = 3000
+    duration: number | null = 3000
   ) => {
-    const id = Date.now();
+    const id = Date.now() + Math.random();
     setToasts((prev) => [...prev, { id, message, type }]);
-    setTimeout(() => removeToast(id), duration);
+    if (duration !== null) {
+      setTimeout(() => removeToast(id), duration);
+    }
   };
 
   const removeToast = (id: number) => {

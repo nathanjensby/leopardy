@@ -19,7 +19,7 @@ const GameBoard = () => {
   useEffect(() => {
     // Listen for the SOCKET_ACTIONS.BUZZED event
     socket.on(SOCKET_ACTIONS.BUZZED, (data: { playerName: string }) => {
-      addToast(`${data.playerName} buzzed in`, "success");
+      addToast(`${data.playerName} buzzed in`, "success", null);
     });
 
     // Clean up the socket listener on unmount
